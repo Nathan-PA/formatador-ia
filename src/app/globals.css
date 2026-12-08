@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+/* Tokens de cor (escuro, padrão) e variante clara (Alt+D). Grade de 8 px. */
+:root {
+  --surface-0: #0b0b0d;
+  --surface-1: #0c0f1c;
+  --surface-2: #11152a;
+  --surface-3: #171c35;
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.22);
+  --fg: #f7f9fc;
+  --fg-2: #c7cedb;
+  --muted: #8891a4;
+  --primary: #f5b83d;
+  --primary-ink: #04121a;
+  --primary-dim: rgba(245, 184, 61, 0.14);
+  --good: #22c55e;
+  --bad: #ef4444;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --surface-0: #f4f6fa;
+  --surface-1: #ffffff;
+  --surface-2: #eef1f6;
+  --surface-3: #e3e8f0;
+  --line: rgba(10, 20, 40, 0.1);
+  --line-strong: rgba(10, 20, 40, 0.22);
+  --fg: #0b1020;
+  --fg-2: #2f3a50;
+  --muted: #65708a;
+  --primary: #a16207;
+  --primary-ink: #ffffff;
+  --primary-dim: rgba(0, 150, 199, 0.12);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-surface-0: var(--surface-0);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-fg-2: var(--fg-2);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-ink: var(--primary-ink);
+  --color-primary-dim: var(--primary-dim);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --font-sans: var(--font-outfit), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+html,
+body {
+  background: var(--surface-0);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  overflow-wrap: anywhere;
+}
+
+::selection {
+  background: var(--primary);
+  color: var(--primary-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Campos com 16 px (sem zoom no iOS) e alvo de toque de 44 px. */
+.field {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-1);
+  color: var(--fg);
+  font-size: 16px;
+}
+.field::placeholder {
+  color: var(--muted);
+}
+.field:focus {
+  border-color: var(--primary);
+  outline: none;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.4em;
+  padding: 1px 6px;
+  border: 1px solid var(--line-strong);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--fg-2);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-1);
+  color: var(--fg-2);
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 120ms, background 120ms, color 120ms;
+}
+.chip:hover {
+  border-color: var(--line-strong);
+  color: var(--fg);
+}
+.chip[aria-checked="true"] {
+  border-color: var(--primary);
+  background: var(--primary-dim);
+  color: var(--fg);
+}
+.chip kbd {
+  font-size: 10px;
+  padding: 0 4px;
+  min-width: 1.2em;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--fg);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 120ms, border-color 120ms, opacity 120ms;
+}
+.btn:hover {
+  background: var(--surface-3);
+  border-color: var(--line-strong);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-ink);
+  font-weight: 600;
+}
+.btn-primary:hover {
+  background: var(--primary);
+  filter: brightness(1.08);
+}
+.btn-primary kbd {
+  background: rgba(0, 0, 0, 0.18);
+  border-color: rgba(0, 0, 0, 0.25);
+  color: inherit;
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.streaming::after {
+  content: "▍";
+  color: var(--primary);
+  animation: cursor-blink 1s steps(2) infinite;
+}
+
+/* Em telas pequenas as teclas de atalho só poluem: ficam na ajuda (Ctrl+/). */
+@media (max-width: 640px) {
+  .chip kbd,
+  .btn kbd,
+  main > header kbd,
+  main > div > div kbd {
+    display: none;
+  }
+}
