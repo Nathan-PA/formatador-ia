@@ -1,5 +1,7 @@
 # Formatador IA
 
+[![CI](https://github.com/Nathan-PA/formatador-ia/actions/workflows/ci.yml/badge.svg)](https://github.com/Nathan-PA/formatador-ia/actions/workflows/ci.yml)
+
 Reescreve mensagens com IA: mais comercial, mais informal, mais formal, mais longa, mais curta, mais clara, mais persuasiva, só corrigir ou resumir, em oito tons e seis canais (WhatsApp, e-mail, Instagram, LinkedIn, site, SMS). Uma tela, tudo por atalho.
 
 Modelo: **Claude Haiku 5.5** (US$ 0,10 / 0,50 por milhão de tokens). Uma mensagem típica custa cerca de US$ 0,0001 (menos de R$ 0,001).
